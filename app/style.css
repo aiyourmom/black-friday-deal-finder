@@ -1,0 +1,217 @@
+/* DealSieve — a Black Friday deal board. One stylesheet, no framework:
+   a dark sale banner, warm amber accents, and cards that put the price
+   and the verdict first. Single column on a phone, three across on a
+   desktop. */
+
+:root {
+  --ink: #1c1917;
+  --muted: #57534e;
+  --paper: #fffbeb;
+  --card: #ffffff;
+  --line: #e7e5e4;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --green: #166534;
+  --green-soft: #dcfce7;
+  --blue: #1e40af;
+  --blue-soft: #dbeafe;
+  --grey-soft: #f5f5f4;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--amber); }
+a:hover { text-decoration-thickness: 2px; }
+
+.site-header {
+  background: #1c1917;
+  color: #fafaf9;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.brand {
+  color: #fafaf9;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.brand span { color: #fbbf24; }
+.tagline { margin: 0; color: #d6d3d1; font-size: 15px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 20px 20px 8px; }
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.site-footer p { margin: 6px 0; }
+
+.hero h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 8px; letter-spacing: -0.01em; }
+.lede { font-size: 18px; margin: 0 0 6px; max-width: 70ch; }
+.method { color: var(--muted); margin: 0 0 4px; max-width: 78ch; }
+
+.top-picks {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid #f59e0b;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.top-picks h2 { margin: 0 0 8px; font-size: 18px; }
+.top-picks ol { margin: 0; padding-left: 22px; }
+.top-picks li { margin: 5px 0; }
+.top-picks s { color: var(--muted); }
+
+.filters {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 16px 0 10px;
+}
+.search { display: block; font-weight: 700; margin-bottom: 10px; }
+.search input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 2px solid #d6d3d1;
+  border-radius: 8px;
+  background: #fff;
+}
+.search input:focus { outline: 3px solid #fde68a; border-color: var(--amber); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 11px;
+  border: 1px solid #d6d3d1;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--amber); }
+.chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.selects { display: flex; flex-wrap: wrap; gap: 12px; }
+.selects label { font-weight: 700; font-size: 14px; }
+.selects select {
+  font: inherit;
+  font-weight: 400;
+  margin-left: 6px;
+  padding: 7px 8px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  background: #fff;
+}
+.count { color: var(--muted); margin: 4px 0 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.store { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-new-low { background: var(--green-soft); color: var(--green); }
+.badge-strong { background: var(--amber-soft); color: var(--amber); }
+.badge-good { background: var(--blue-soft); color: var(--blue); }
+.badge-routine { background: var(--grey-soft); color: var(--muted); }
+.card h3 { margin: 8px 0 2px; font-size: 17px; line-height: 1.35; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--amber); text-decoration: underline; }
+.cat { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.price { margin: 0 0 6px; font-size: 17px; }
+.price strong { font-size: 24px; }
+.price s { color: var(--muted); }
+.price.big strong { font-size: 34px; }
+.save { color: var(--green); font-weight: 700; }
+.blurb { margin: 0 0 8px; flex: 1; }
+.meta { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.actions { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.deal-link {
+  display: inline-block;
+  background: var(--amber);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.deal-link:hover { background: #92400e; color: #fff; }
+.deal-link.big { font-size: 18px; padding: 12px 18px; }
+.details { font-size: 14px; }
+.empty { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+
+.back { margin: 0 0 10px; }
+.detail h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 10px; }
+.detail .blurb { font-size: 18px; }
+.verdict-box {
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.verdict-box h2 { margin: 0 0 4px; font-size: 17px; }
+.verdict-box p { margin: 0; }
+.facts {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+.fineprint { color: var(--muted); font-size: 13px; }
+.also { margin-top: 26px; }
+.also h2 { font-size: 20px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 26px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 15px; }
+  main { padding: 14px 14px 6px; }
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+  .lede { font-size: 16px; }
+  .facts { grid-template-columns: 110px 1fr; }
+  .selects { flex-direction: column; gap: 8px; }
+  .selects select { width: 100%; margin-left: 0; margin-top: 4px; }
+}
